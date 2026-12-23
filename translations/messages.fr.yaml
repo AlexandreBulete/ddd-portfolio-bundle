@@ -1,0 +1,79 @@
+portfolio:
+    locale: Langue
+    section:
+        content: Contenu
+        images: Images
+        facts: Fiche
+        publication: Publication
+        address: Adresse
+        translations: Traductions
+        category: La catégorie
+    ui:
+        works: Réalisations
+        work: réalisation
+        new_work: Nouvelle réalisation
+        edit_work: Modifier la réalisation
+        categories: Catégories du portfolio
+        category: catégorie
+        new_category: Nouvelle catégorie
+        edit_category: Modifier la catégorie
+    menu:
+        root: Portfolio
+        works: Réalisations
+        categories: Catégories
+    menu_link:
+        works: Réalisations
+        categories: Catégories du portfolio
+        offline: "%title% (hors ligne)"
+    slug:
+        label: Adresse
+        help: "La fin de l'URL, par exemple port-a-l-aube. Vide : tirée du titre ou du nom."
+    work:
+        index: Réalisations
+        title: Titre
+        summary: Résumé
+        summary_help: "Une ou deux phrases, montrées dans les listes et les partages. 500 caractères au plus."
+        description: Description
+        description_help: "Facultative : une image peut tout dire. Enregistrée en Markdown, sans HTML."
+        year: Année
+        facts: Faits
+        facts_help: "Un par ligne, « libellé : valeur ». Par exemple « Technique : aquarelle », « Format : A3 », « Stack : Symfony »."
+        link: Lien
+        link_help: "Facultatif : où en voir plus (l'application, la boutique…)."
+        published: En ligne
+        published_help: "Décochée, la réalisation n'existe pas pour les visiteurs."
+        featured: Mise en avant
+        featured_help: "Montrée en tête, ou sur l'accueil quand le site le prévoit."
+        category: Catégorie
+        category_none: "Aucune"
+        position: Ordre
+        position_help: "La plus petite s'affiche en premier. Vide : à la suite des autres."
+        cover: Couverture
+        status: Statut
+        status_online: En ligne
+        status_offline: Hors ligne
+        updated_at: Mise à jour
+        image_usage: "une image de la réalisation « %title% » (%locale%)"
+    category:
+        index: Catégories
+        name: Nom
+        description: Description
+        description_help: "Facultative : une phrase ou deux sur la catégorie."
+        position: Ordre
+        position_help: "La plus petite s'affiche en premier. Vide : à la suite des autres."
+    checks:
+        images_ok: "%count% image(s), la première en couverture."
+        images_missing: "Aucune image : la réalisation n'a pas de couverture."
+        summary_ok: "Un résumé pour les listes."
+        summary_missing: "Pas de résumé : les listes et les partages n'ont rien à dire d'elle."
+        category_ok: "Rangée dans une catégorie."
+        category_missing: "Rangée dans aucune catégorie : elle n'apparaît dans aucun filtre du portfolio."
+    seo:
+        kind:
+            work: Réalisation
+            category: Catégorie du portfolio
+        variable:
+            work_title: Titre de la réalisation
+            category: Sa catégorie
+            category_name: Nom de la catégorie
+            site: Nom du site

@@ -1,0 +1,88 @@
+{
+  "name": "alexandrebulete/ddd-portfolio-bundle",
+  "description": "A portfolio as a reusable DDD Bounded Context: works (drawings, paintings, apps…) with their pictures, facts and categories, written per language in a Sylius back office, read on the site through public queries, handed to Claude through MCP tools.",
+  "type": "symfony-bundle",
+  "license": "MIT",
+  "keywords": [
+    "portfolio",
+    "gallery",
+    "works",
+    "ddd",
+    "symfony",
+    "sylius"
+  ],
+  "authors": [
+    {
+      "name": "Alexandre Bulete"
+    }
+  ],
+  "require": {
+    "php": "^8.4",
+    "alexandrebulete/ddd-doctrine-bridge": "^1.6",
+    "alexandrebulete/ddd-foundation": "^1.9",
+    "alexandrebulete/ddd-media-bundle": "^1.2",
+    "alexandrebulete/ddd-sylius-bundle": "^1.9",
+    "alexandrebulete/ddd-symfony-bundle": "^1.9",
+    "doctrine/dbal": "^4.3",
+    "doctrine/doctrine-bundle": "^2.13 || ^3.0",
+    "doctrine/doctrine-migrations-bundle": "^3.7 || ^4.0",
+    "doctrine/migrations": "^3.8",
+    "doctrine/orm": "^3.3",
+    "knplabs/knp-menu": "^3.5",
+    "pagerfanta/core": "^4.0",
+    "psr/clock": "^1.0",
+    "psr/event-dispatcher": "^1.0",
+    "psr/log": "^3.0",
+    "sylius/admin-ui": "^0.14",
+    "sylius/grid-bundle": "^1.13",
+    "sylius/resource-bundle": "^1.14",
+    "symfony/config": "^7.0 || ^8.0",
+    "symfony/dependency-injection": "^7.0 || ^8.0",
+    "symfony/form": "^7.0 || ^8.0",
+    "symfony/framework-bundle": "^7.0 || ^8.0",
+    "symfony/http-foundation": "^7.0 || ^8.0",
+    "symfony/routing": "^7.0 || ^8.0",
+    "symfony/security-core": "^7.3 || ^8.0",
+    "symfony/string": "^7.0 || ^8.0",
+    "symfony/translation-contracts": "^3.0",
+    "symfony/uid": "^7.0 || ^8.0",
+    "symfony/validator": "^7.0 || ^8.0",
+    "webmozart/assert": "^1.11"
+  },
+  "require-dev": {
+    "alexandrebulete/ddd-mcp-bundle": "^1.0",
+    "alexandrebulete/ddd-menu-bundle": "^2.1",
+    "alexandrebulete/ddd-seo-bundle": "^1.8",
+    "deptrac/deptrac": "^4.7",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.0",
+    "phpunit/phpunit": "^12.0 || ^13.0"
+  },
+  "suggest": {
+    "alexandrebulete/ddd-mcp-bundle": "MCP tools: let Claude list, write, translate and publish the works",
+    "alexandrebulete/ddd-seo-bundle": "SEO checks and fields for the works and categories, and their sitemap entries",
+    "alexandrebulete/ddd-menu-bundle": "Works and categories as destinations of a menu link",
+    "alexandrebulete/ddd-site-bundle": "The public pages of the portfolio (list, category, work)"
+  },
+  "autoload": {
+    "psr-4": {
+      "AlexandreBulete\\DddPortfolioBundle\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "AlexandreBulete\\DddPortfolioBundle\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "phpstan": "phpstan analyse --no-progress",
+    "deptrac": "deptrac analyse --no-progress",
+    "test": "phpunit",
+    "qa": [
+      "@phpstan",
+      "@deptrac",
+      "@test"
+    ]
+  },
+  "minimum-stability": "stable"
+}

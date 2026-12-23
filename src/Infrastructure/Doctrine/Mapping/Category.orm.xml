@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="AlexandreBulete\DddPortfolioBundle\Domain\Model\Category" table="portfolio_category">
+        <unique-constraints>
+            <unique-constraint name="uniq_portfolio_category_locale_slug" columns="locale,slug"/>
+            <unique-constraint name="uniq_portfolio_category_translation" columns="translation_of,locale"/>
+        </unique-constraints>
+        <id name="id" type="portfolio_category_id"/>
+        <field name="name" type="string" length="100"/>
+        <field name="slug" type="portfolio_slug" length="190"/>
+        <field name="description" type="string" length="1000" nullable="true"/>
+        <field name="position" type="integer"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="updatedAt" type="datetime_immutable" column="updated_at"/>
+        <!-- Its default (the site's default language) is set by LocaleColumnDefault. -->
+        <field name="locale" type="portfolio_locale" length="12"/>
+        <field name="translationOf" type="portfolio_category_id" column="translation_of" nullable="true"/>
+    </entity>
+</doctrine-mapping>

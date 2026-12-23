@@ -1,0 +1,7 @@
+portfolio:
+    slug:
+        format: "Lowercase letters and digits, separated by hyphens."
+        taken: "The address \"{{ slug }}\" is already taken in that language."
+    work:
+        facts_invalid: "One fact per line, \"label: value\". {{ error }}"
+        facts_too_many: "{{ max }} facts at most."

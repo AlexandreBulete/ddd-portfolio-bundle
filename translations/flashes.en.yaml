@@ -1,0 +1,4 @@
+domain_refusal:
+    slug_already_used_exception: "That address is already taken: \"%slug%\"."
+    category_in_use_exception: "%works% work(s) are filed under this category: move them first."
+    unknown_category_exception: "This category does not exist."

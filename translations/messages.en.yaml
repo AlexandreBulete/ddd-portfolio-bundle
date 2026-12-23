@@ -1,0 +1,79 @@
+portfolio:
+    locale: Language
+    section:
+        content: Content
+        images: Pictures
+        facts: Facts
+        publication: Publication
+        address: Address
+        translations: Translations
+        category: The category
+    ui:
+        works: Works
+        work: work
+        new_work: New work
+        edit_work: Edit the work
+        categories: Portfolio categories
+        category: category
+        new_category: New category
+        edit_category: Edit the category
+    menu:
+        root: Portfolio
+        works: Works
+        categories: Categories
+    menu_link:
+        works: Works
+        categories: Portfolio categories
+        offline: "%title% (offline)"
+    slug:
+        label: Address
+        help: "The end of the URL, for instance harbour-at-dawn. Empty: taken from the title or name."
+    work:
+        index: Works
+        title: Title
+        summary: Summary
+        summary_help: "One or two sentences, shown in the lists and when shared. 500 characters at most."
+        description: Description
+        description_help: "Optional: a picture can say it all. Saved as Markdown, without HTML."
+        year: Year
+        facts: Facts
+        facts_help: "One per line, \"label: value\". For instance \"Technique: watercolour\", \"Format: A3\", \"Stack: Symfony\"."
+        link: Link
+        link_help: "Optional: where to see more (the app, the shop…)."
+        published: Online
+        published_help: "Unticked, the work does not exist for visitors."
+        featured: Featured
+        featured_help: "Shown first, or on the home page when the site has a spot for it."
+        category: Category
+        category_none: "None"
+        position: Order
+        position_help: "The smallest shows first. Empty: after the others."
+        cover: Cover
+        status: Status
+        status_online: Online
+        status_offline: Offline
+        updated_at: Updated
+        image_usage: "a picture of the work \"%title%\" (%locale%)"
+    category:
+        index: Categories
+        name: Name
+        description: Description
+        description_help: "Optional: a sentence or two about the category."
+        position: Order
+        position_help: "The smallest shows first. Empty: after the others."
+    checks:
+        images_ok: "%count% picture(s), the first one as the cover."
+        images_missing: "No picture: the work has no cover."
+        summary_ok: "A summary for the lists."
+        summary_missing: "No summary: the lists and shares have nothing to say about it."
+        category_ok: "Filed under a category."
+        category_missing: "Filed under no category: it appears in none of the portfolio's filters."
+    seo:
+        kind:
+            work: Work
+            category: Portfolio category
+        variable:
+            work_title: The work's title
+            category: Its category
+            category_name: The category's name
+            site: The site's name

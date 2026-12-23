@@ -1,0 +1,4 @@
+domain_refusal:
+    slug_already_used_exception: "Cette adresse est déjà prise : « %slug% »."
+    category_in_use_exception: "%works% réalisation(s) sont rangées dans cette catégorie : déplacez-les d'abord."
+    unknown_category_exception: "Cette catégorie n'existe pas."

@@ -1,0 +1,7 @@
+portfolio:
+    slug:
+        format: "Lettres minuscules et chiffres, séparés par des tirets."
+        taken: "L'adresse « {{ slug }} » est déjà prise dans cette langue."
+    work:
+        facts_invalid: "Un fait par ligne, « libellé : valeur ». {{ error }}"
+        facts_too_many: "{{ max }} faits au plus."

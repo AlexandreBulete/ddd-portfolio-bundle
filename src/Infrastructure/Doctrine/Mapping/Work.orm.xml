@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="AlexandreBulete\DddPortfolioBundle\Domain\Model\Work" table="portfolio_work">
+        <unique-constraints>
+            <!-- An address is unique within a language. -->
+            <unique-constraint name="uniq_portfolio_work_locale_slug" columns="locale,slug"/>
+            <!-- One version per language. -->
+            <unique-constraint name="uniq_portfolio_work_translation" columns="translation_of,locale"/>
+        </unique-constraints>
+        <indexes>
+            <!-- The site reads the works online in a language, in order. -->
+            <index name="idx_portfolio_work_order" columns="published,locale,position"/>
+            <index name="idx_portfolio_work_category" columns="category_id"/>
+        </indexes>
+        <id name="id" type="portfolio_work_id"/>
+        <field name="title" type="string" length="200"/>
+        <field name="slug" type="portfolio_slug" length="190"/>
+        <field name="summary" type="string" length="500" nullable="true"/>
+        <field name="description" type="text"/>
+        <field name="year" type="smallint" nullable="true"/>
+        <field name="facts" type="portfolio_facts"/>
+        <field name="link" type="string" length="500" nullable="true"/>
+        <field name="category" type="portfolio_category_id" column="category_id" nullable="true"/>
+        <field name="images" type="portfolio_images"/>
+        <field name="position" type="integer"/>
+        <field name="featured" type="boolean"/>
+        <field name="published" type="boolean"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="updatedAt" type="datetime_immutable" column="updated_at"/>
+        <!-- Its default (the site's default language) is set by LocaleColumnDefault. -->
+        <field name="locale" type="portfolio_locale" length="12"/>
+        <field name="translationOf" type="portfolio_work_id" column="translation_of" nullable="true"/>
+    </entity>
+</doctrine-mapping>
