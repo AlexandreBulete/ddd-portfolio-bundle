@@ -86,7 +86,7 @@ final readonly class CategoryLinkSource implements LocalizedLinkSourceInterface
         if (($this->works->countPublishedByCategory($category->locale)[(string) $category->originalId()] ?? 0) === 0) {
             return null;
         }
-        $url = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value());
+        $url = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value(), category: $category->originalId());
 
         return $url === null ? null : new ResolvedLink($category->name, $url);
     }

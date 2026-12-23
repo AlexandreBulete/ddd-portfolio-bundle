@@ -100,6 +100,11 @@ portfolio:
         category: site_portfolio_category # takes a "slug"
 ```
 
+Some categories may live on other pages (a sketchbook kept apart from the
+professional work): implement `PublicRouteResolverInterface` and alias it.
+For a work it gets the work's category, for a category its original; it
+returns another route taking a `slug`, or null to keep `public_routes`.
+
 ## Back office
 
 "Portfolio" in the Sylius admin menu, with "Works" and "Categories"

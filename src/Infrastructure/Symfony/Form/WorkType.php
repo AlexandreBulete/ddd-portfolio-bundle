@@ -7,6 +7,7 @@ namespace AlexandreBulete\DddPortfolioBundle\Infrastructure\Symfony\Form;
 use AlexandreBulete\DddFoundation\Application\Locale\LocalesInterface;
 use AlexandreBulete\DddFoundation\Domain\ValueObject\LocaleVO;
 use AlexandreBulete\DddMediaBundle\Infrastructure\Symfony\Form\Type\MediaGalleryType;
+use AlexandreBulete\DddPortfolioBundle\Domain\ValueObject\CategoryId;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Routing\PublicPages;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Sylius\Resource\WorkResource;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Symfony\CategoryChoices;
@@ -59,7 +60,7 @@ final class WorkType extends AbstractType
                 'label_attr' => ['class' => 'visually-hidden'],
                 'help' => 'portfolio.slug.help',
                 'required' => false,
-                'prefix' => $this->publicPages->prefix(PublicPages::WORK, $locale),
+                'prefix' => $this->publicPages->prefix(PublicPages::WORK, $locale, $data instanceof WorkResource && $data->category !== null ? CategoryId::fromString($data->category) : null),
                 'section' => 'address',
             ]);
         if ($this->locales->isMultilingual()) {

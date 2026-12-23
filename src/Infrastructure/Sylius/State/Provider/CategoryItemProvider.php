@@ -37,7 +37,7 @@ final readonly class CategoryItemProvider implements ProviderInterface
         $category = $this->queryBus->ask(new FindCategoryQuery(CategoryId::fromString($id)));
 
         $resource = CategoryResource::fromModel($category);
-        $resource->publicUrl = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value());
+        $resource->publicUrl = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value(), category: $category->originalId());
         if ($this->locales->isMultilingual()) {
             /** @var list<Category> $versions */
             $versions = $this->queryBus->ask(new FindCategoryVersionsQuery($category->id));

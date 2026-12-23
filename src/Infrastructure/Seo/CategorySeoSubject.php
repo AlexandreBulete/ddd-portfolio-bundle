@@ -53,7 +53,7 @@ final readonly class CategorySeoSubject implements SeoSubjectInterface
                 ...$common,
                 'title' => $category->name,
                 'description' => $category->description ?? '',
-                'url' => $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value()),
+                'url' => $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $category->locale->value(), category: $category->originalId()),
             ]);
         }
 

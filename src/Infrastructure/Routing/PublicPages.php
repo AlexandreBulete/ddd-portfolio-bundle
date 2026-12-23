@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AlexandreBulete\DddPortfolioBundle\Infrastructure\Routing;
 
 use AlexandreBulete\DddFoundation\Application\Locale\LocalesInterface;
+use AlexandreBulete\DddPortfolioBundle\Domain\ValueObject\CategoryId;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
@@ -12,7 +13,8 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * (`portfolio.public_routes`): the back office links to it and shows the
  * address before the slug field, the sitemap and the menus list it. On a
  * site in several languages, the address is the one of the record's
- * language.
+ * language. A {@see PublicRouteResolverInterface} may send some
+ * categories elsewhere: give the category, then.
  */
 final readonly class PublicPages
 {
@@ -28,14 +30,16 @@ final readonly class PublicPages
         private UrlGeneratorInterface $urls,
         private LocalesInterface $locales,
         private array $routes = [],
+        private ?PublicRouteResolverInterface $resolver = null,
     ) {}
 
     /**
      * @param self::WORK|self::CATEGORY $kind
+     * @param CategoryId|null           $category the work's category, or the category's original
      */
-    public function url(string $kind, string $slug, ?string $locale = null, int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH): ?string
+    public function url(string $kind, string $slug, ?string $locale = null, int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH, ?CategoryId $category = null): ?string
     {
-        $route = $this->routes[$kind] ?? null;
+        $route = $this->route($kind, $category);
         if ($route === null) {
             return null;
         }
@@ -53,13 +57,28 @@ final readonly class PublicPages
      *
      * @param self::WORK|self::CATEGORY $kind
      */
-    public function prefix(string $kind, ?string $locale = null): ?string
+    public function prefix(string $kind, ?string $locale = null, ?CategoryId $category = null): ?string
     {
-        $url = $this->url($kind, self::PLACEHOLDER, $locale);
+        $url = $this->url($kind, self::PLACEHOLDER, $locale, category: $category);
         if ($url === null || !str_ends_with($url, self::PLACEHOLDER)) {
             return null;
         }
 
         return substr($url, 0, -\strlen(self::PLACEHOLDER));
+    }
+
+    /**
+     * @param self::WORK|self::CATEGORY $kind
+     */
+    private function route(string $kind, ?CategoryId $category): ?string
+    {
+        if ($category !== null && $this->resolver !== null) {
+            $route = $this->resolver->route($kind, $category);
+            if ($route !== null) {
+                return $route;
+            }
+        }
+
+        return $this->routes[$kind] ?? null;
     }
 }

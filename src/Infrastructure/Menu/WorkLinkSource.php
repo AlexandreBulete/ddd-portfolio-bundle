@@ -88,7 +88,7 @@ final readonly class WorkLinkSource implements LocalizedLinkSourceInterface
         if (!$work->published) {
             return null;
         }
-        $url = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value());
+        $url = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value(), category: $work->category);
 
         return $url === null ? null : new ResolvedLink($work->title, $url);
     }

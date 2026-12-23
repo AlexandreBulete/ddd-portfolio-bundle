@@ -65,7 +65,7 @@ final readonly class WorkSeoSubject implements SeoSubjectInterface
                 'title' => $work->title,
                 'description' => Excerpt::of($work->summary ?? $work->description),
                 'category' => $category ?? '',
-                'url' => $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value()),
+                'url' => $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value(), category: $work->category),
             ]);
         }
 

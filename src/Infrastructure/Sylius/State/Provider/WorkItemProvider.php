@@ -41,7 +41,7 @@ final readonly class WorkItemProvider implements ProviderInterface
         $resource = WorkResource::fromModel($work);
         $resource->gallery = $this->galleries->input($work->images);
         if ($work->published) {
-            $resource->publicUrl = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value());
+            $resource->publicUrl = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $work->locale->value(), category: $work->category);
         }
         if ($this->locales->isMultilingual()) {
             /** @var list<Work> $versions */

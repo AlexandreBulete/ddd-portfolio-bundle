@@ -11,6 +11,7 @@ use AlexandreBulete\DddPortfolioBundle\Infrastructure\Doctrine\Type\LocaleType;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Doctrine\Type\SlugType;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Doctrine\Type\WorkIdType;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Routing\PublicPages;
+use AlexandreBulete\DddPortfolioBundle\Infrastructure\Routing\PublicRouteResolverInterface;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Seo\CategorySeoSubject;
 use AlexandreBulete\DddPortfolioBundle\Infrastructure\Seo\WorkSeoContent;
 use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
@@ -18,6 +19,8 @@ use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 /**
  * A portfolio: works (drawings, paintings, apps…) with their pictures and
@@ -66,7 +69,9 @@ final class DddPortfolioBundle extends AbstractBundle
     {
         /** @var PortfolioConfig $config */
         $container->import($this->getPath() . '/config/services.php');
-        $container->services()->get(PublicPages::class)->arg('$routes', $config['public_routes']);
+        $container->services()->get(PublicPages::class)
+            ->arg('$routes', $config['public_routes'])
+            ->arg('$resolver', service(PublicRouteResolverInterface::class)->nullOnInvalid());
         if ($config['admin']['enabled']) {
             $container->import($this->getPath() . '/config/services_admin.php');
         }

@@ -35,7 +35,7 @@ final readonly class WorkSitemapSource implements SitemapSourceInterface
             /** @var list<Work> $works */
             $works = $this->queryBus->ask(new FindPublishedWorksQuery($locale));
             foreach ($works as $work) {
-                $url = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $locale->value());
+                $url = $this->publicPages->url(PublicPages::WORK, $work->slug->value(), $locale->value(), category: $work->category);
                 if ($url !== null) {
                     $versions->add((string) $work->originalId(), $locale->value(), $work->id->toRfc4122(), $url, $work->updatedAt);
                 }

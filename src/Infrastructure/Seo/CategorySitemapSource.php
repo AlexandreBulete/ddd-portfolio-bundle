@@ -36,7 +36,7 @@ final readonly class CategorySitemapSource implements SitemapSourceInterface
             $categories = $this->queryBus->ask(new FindPublishedCategoriesQuery($locale));
             foreach ($categories as $published) {
                 $category = $published->category;
-                $url = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $locale->value());
+                $url = $this->publicPages->url(PublicPages::CATEGORY, $category->slug->value(), $locale->value(), category: $category->originalId());
                 if ($url !== null) {
                     $versions->add((string) $category->originalId(), $locale->value(), $category->id->toRfc4122(), $url, $category->updatedAt);
                 }
