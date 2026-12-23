@@ -87,6 +87,9 @@ public queries and print the pictures with the media library:
 {% endfor %}
 ```
 
+`work.description|work_markdown` renders the description: raw HTML is
+escaped and unsafe links are dropped, so it prints as is.
+
 Tell the bundle where a work and a category live, so that the back office,
 the sitemap and the menus link to them:
 

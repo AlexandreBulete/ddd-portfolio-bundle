@@ -29,6 +29,7 @@
     "doctrine/migrations": "^3.8",
     "doctrine/orm": "^3.3",
     "knplabs/knp-menu": "^3.5",
+    "league/commonmark": "^2.6",
     "pagerfanta/core": "^4.0",
     "psr/clock": "^1.0",
     "psr/event-dispatcher": "^1.0",
@@ -47,6 +48,7 @@
     "symfony/translation-contracts": "^3.0",
     "symfony/uid": "^7.0 || ^8.0",
     "symfony/validator": "^7.0 || ^8.0",
+    "twig/twig": "^3.10",
     "webmozart/assert": "^1.11"
   },
   "require-dev": {
