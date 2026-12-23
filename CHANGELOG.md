@@ -1,3 +1,12 @@
+## [1.2.0] - 2026-12-23
+
+### 🚀 Features
+
+- Public route chosen by category, through an optional resolver
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.1.0
 ## [1.1.0] - 2026-12-23
 
 ### 🚀 Features
